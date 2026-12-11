@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "794542509777",
+    "project_id": "keen-wavelet-462105-m6",
+    "storage_bucket": "keen-wavelet-462105-m6.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:794542509777:android:b31cec590220c4475cbff0",
+        "android_client_info": {
+          "package_name": "com.aistudio.bookagency.ebaktx"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "794542509777-l3ep417g6frtd3qnv5bdn5t3fpjk617p.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.aistudio.bookagency.ebaktx",
+            "certificate_hash": "9b1f63305cb1a982886a755c6346e73c9d4513cf"
+          }
+        },
+        {
+          "client_id": "794542509777-celoe4dft5te22r5cgpr6g6jdtepbh2u.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDYnCf_oKgb3d5Z4trMR73dIEmVn8P-Ezw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "794542509777-celoe4dft5te22r5cgpr6g6jdtepbh2u.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

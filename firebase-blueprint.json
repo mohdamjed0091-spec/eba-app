@@ -1,0 +1,257 @@
+{
+  "entities": {
+    "ShopSettings": {
+      "title": "ShopSettings",
+      "description": "Store profile, branding display name, and interactive logo crop/resize configuration.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "displayName": { "type": "string", "description": "Store display name shown in top header." },
+        "logoUrl": { "type": "string", "description": "Store logo image URL." },
+        "wordmarkUrl": { "type": "string", "description": "Store wordmark banner URL." },
+        "logoShape": { "type": "string", "enum": ["circle", "square"], "description": "Crop frame shape." },
+        "logoZoom": { "type": "number", "description": "Logo zoom scale factor (0.8 to 2.2)." },
+        "logoPanX": { "type": "number", "description": "Horizontal pan offset (-30 to 30)." },
+        "logoPanY": { "type": "number", "description": "Vertical pan offset (-30 to 30)." },
+        "logoBase64": { "type": "string", "description": "Optional base64-encoded custom shop logo image synced across shop devices." },
+        "seeded": { "type": "boolean", "description": "Whether starter shop inventory/ledger has been initialized." },
+        "categoriesSeeded": { "type": "boolean", "description": "Whether default product categories have been initialized once." },
+        "expenseCategoriesSeeded": { "type": "boolean", "description": "Whether default expense categories have been initialized once." },
+        "latestVersionCode": { "type": "integer", "description": "Optional latest published app build number for the in-app update banner." },
+        "latestVersionName": { "type": "string", "description": "Optional latest published app version label (e.g., 1.1) for the in-app update banner." },
+        "updateDownloadUrl": { "type": "string", "description": "Optional HTTPS download link (Google Drive / Firebase App Distribution) opened in the browser when staff tap Update." },
+        "updateNotes": { "type": "string", "description": "Optional short release note shown on the in-app update banner." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update (FieldValue.serverTimestamp())." }
+      },
+      "required": ["userId", "displayName", "logoUrl", "wordmarkUrl", "logoShape", "logoZoom", "logoPanX", "logoPanY", "seeded", "createdAt", "updatedAt"]
+    },
+    "ExpenseCategoryItem": {
+      "title": "ExpenseCategoryItem",
+      "description": "User-customizable expense category label for classifying shop expenses.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "key": { "type": "string", "description": "Stable category key referenced by expenses (e.g., Daily, Stock, market_trip)." },
+        "label": { "type": "string", "description": "Editable display label shown in expense pickers and cards." },
+        "sortOrder": { "type": "integer", "description": "Display sort order in expense category pickers." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update (FieldValue.serverTimestamp())." }
+      },
+      "required": ["userId", "key", "label", "sortOrder", "createdAt", "updatedAt"]
+    },
+    "ShopCategory": {
+      "title": "ShopCategory",
+      "description": "User-customizable product category label for filtering and organizing shop SKUs.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "key": { "type": "string", "description": "Stable category key referenced by products (e.g., notebooks, guides)." },
+        "label": { "type": "string", "description": "Editable display label shown in category chips." },
+        "sortOrder": { "type": "integer", "description": "Display sort order in horizontal chips and pickers." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update (FieldValue.serverTimestamp())." }
+      },
+      "required": ["userId", "key", "label", "sortOrder", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Stationery or book SKU with cost price, selling price, current stock, and monthly units sold.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "sku": { "type": "string", "description": "Unique SKU code such as EBA-NB-01." },
+        "name": { "type": "string", "description": "Display name of the stationery product." },
+        "category": { "type": "string", "description": "Product filter category key matching a ShopCategory." },
+        "costPrice": { "type": "integer", "description": "Rounded purchase cost price per piece in INR." },
+        "sellPrice": { "type": "integer", "description": "Counter selling price per piece in INR." },
+        "stock": { "type": "integer", "description": "Current single-piece units remaining in stock." },
+        "soldMonthCount": { "type": "integer", "description": "Total units sold in the current month." },
+        "isPack": { "type": "boolean", "description": "True when this SKU is purchased as a box/pack and sold per piece." },
+        "unitsPerPack": { "type": "integer", "description": "Number of individual pieces inside one wholesale box/pack." },
+        "packCostPrice": { "type": "integer", "description": "Wholesale cost price of one full box/pack in INR." },
+        "unitCostExact": { "type": "number", "description": "Exact per-piece cost price in INR (e.g., 11.25 for ₹450 / 40)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update (FieldValue.serverTimestamp())." }
+      },
+      "required": ["userId", "sku", "name", "category", "costPrice", "sellPrice", "stock", "soldMonthCount", "createdAt", "updatedAt"]
+    },
+    "SaleRecord": {
+      "title": "SaleRecord",
+      "description": "Recorded counter sale entry capturing units sold, revenue, margin profit, and salesman attribution.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "productId": { "type": "string", "description": "Associated product document ID or baseline identifier." },
+        "productName": { "type": "string", "description": "Product name at time of sale." },
+        "quantity": { "type": "integer", "description": "Units sold in this checkout." },
+        "unitCost": { "type": "integer", "description": "Unit cost price in INR." },
+        "unitSell": { "type": "integer", "description": "Unit selling price in INR." },
+        "totalRevenue": { "type": "integer", "description": "Total revenue in INR." },
+        "totalProfit": { "type": "integer", "description": "Total gross margin profit in INR." },
+        "saleDate": { "type": "string", "description": "ISO local date YYYY-MM-DD." },
+        "performedBy": { "type": "string", "description": "Name of the salesman who recorded the sale." },
+        "paymentMode": { "type": "string", "enum": ["cash", "upi", "split"], "description": "How the customer paid: cash, upi, or split." },
+        "cashAmount": { "type": "integer", "description": "Cash portion received in INR." },
+        "upiAmount": { "type": "integer", "description": "UPI/Bank portion received in INR." },
+        "unitCostExact": { "type": "number", "description": "Exact unit cost price in INR for decimal box-to-piece profit calculation." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update (FieldValue.serverTimestamp())." }
+      },
+      "required": ["userId", "productId", "productName", "quantity", "unitCost", "unitSell", "totalRevenue", "totalProfit", "saleDate", "createdAt", "updatedAt"]
+    },
+    "ExpenseRecord": {
+      "title": "ExpenseRecord",
+      "description": "Daily or monthly shop operating expense entry with payment mode and salesman attribution.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "title": { "type": "string", "description": "Short expense title." },
+        "category": { "type": "string", "description": "Expense category key matching an ExpenseCategoryItem." },
+        "amount": { "type": "integer", "description": "Expense amount in INR." },
+        "timeLabel": { "type": "string", "description": "Display time or date label such as 11:20 AM or 01 Dec." },
+        "expenseDate": { "type": "string", "description": "ISO local date YYYY-MM-DD." },
+        "performedBy": { "type": "string", "description": "Name of the salesman who logged the expense." },
+        "paymentMode": { "type": "string", "enum": ["cash", "upi", "split"], "description": "Whether expense was paid from counter cash, bank UPI, or split." },
+        "cashAmount": { "type": "integer", "description": "Cash portion spent in INR." },
+        "upiAmount": { "type": "integer", "description": "UPI/Bank portion spent in INR." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update (FieldValue.serverTimestamp())." }
+      },
+      "required": ["userId", "title", "category", "amount", "timeLabel", "expenseDate", "createdAt", "updatedAt"]
+    },
+    "StockTrip": {
+      "title": "StockTrip",
+      "description": "Market wholesale purchase trip capturing date, supplier, travel extra costs, and completion status.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "tripDate": { "type": "string", "description": "ISO local date YYYY-MM-DD." },
+        "supplierNote": { "type": "string", "description": "Market or supplier name." },
+        "extraExpense": { "type": "integer", "description": "Travel or extra handling cost in INR." },
+        "status": { "type": "string", "enum": ["active", "completed"], "description": "Trip lifecycle status." },
+        "summaryNote": { "type": "string", "description": "Human-readable summary for completed trips." },
+        "summaryTotal": { "type": "integer", "description": "Recorded total spend for completed trips." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update (FieldValue.serverTimestamp())." }
+      },
+      "required": ["userId", "tripDate", "supplierNote", "extraExpense", "status", "summaryNote", "summaryTotal", "createdAt", "updatedAt"]
+    },
+    "StockTripItem": {
+      "title": "StockTripItem",
+      "description": "Line item purchased during a wholesale market stock trip.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "productName": { "type": "string", "description": "Item name." },
+        "quantity": { "type": "integer", "description": "Units brought." },
+        "unitRate": { "type": "integer", "description": "Purchase rate per unit in INR." },
+        "newSkuFlag": { "type": "boolean", "description": "True if this item created a brand-new SKU." },
+        "performedBy": { "type": "string", "description": "Name of the salesman who logged the stock item." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update (FieldValue.serverTimestamp())." }
+      },
+      "required": ["userId", "productName", "quantity", "unitRate", "newSkuFlag", "createdAt", "updatedAt"]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "Immutable chronological audit entry recording every sale, restock, expense, and edit made by shop staff.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "actorName": { "type": "string", "description": "Selected salesman name (Arshad, Hamed, Amjed, or Ahmed)." },
+        "actionType": {
+          "type": "string",
+          "enum": ["sale", "sale_edit", "sale_delete", "product_add", "product_edit", "product_delete", "restock", "stock_in", "stock_edit", "stock_delete", "trip_add", "trip_edit", "trip_delete", "expense", "expense_edit", "expense_delete", "settings_edit", "demand_add", "demand_edit", "demand_delete", "cash_closing", "category_add", "category_edit", "category_delete"],
+          "description": "Categorized activity type."
+        },
+        "title": { "type": "string", "description": "Concise summary of the entry or edit." },
+        "details": { "type": "string", "description": "Secondary details such as margin, category, or changed values." },
+        "amountDisplay": { "type": "string", "description": "Formatted amount or delta badge (e.g., +₹130, -₹220, +10 units)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update (FieldValue.serverTimestamp())." }
+      },
+      "required": ["userId", "actorName", "actionType", "title", "details", "amountDisplay", "createdAt", "updatedAt"]
+    },
+    "CustomerRequest": {
+      "title": "CustomerRequest",
+      "description": "Item requested by walk-in customers at the counter, tracking demand count, status, and salesman attribution.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "itemName": { "type": "string", "description": "Requested product or book name." },
+        "category": { "type": "string", "enum": ["notebooks", "pens", "office", "art", "books", "other"], "description": "Demand category." },
+        "askCount": { "type": "integer", "description": "Number of times customers asked for this item." },
+        "note": { "type": "string", "description": "Optional customer specification or brand note." },
+        "status": { "type": "string", "enum": ["needed", "ordered", "stocked"], "description": "Fulfillment status." },
+        "performedBy": { "type": "string", "description": "Salesman who logged or last updated the request." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update (FieldValue.serverTimestamp())." }
+      },
+      "required": ["userId", "itemName", "category", "askCount", "note", "status", "performedBy", "createdAt", "updatedAt"]
+    },
+    "DailyCashClosing": {
+      "title": "DailyCashClosing",
+      "description": "Daily shop closing settlement tracking opening counter cash, cash taken home, and remaining counter cash.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "closingDate": { "type": "string", "description": "ISO local date YYYY-MM-DD (also document ID)." },
+        "openingCash": { "type": "integer", "description": "Counter cash at the start of the day in INR." },
+        "cashTakenHome": { "type": "integer", "description": "Counter cash taken home when closing the shop in INR." },
+        "remainingCounterCash": { "type": "integer", "description": "Counter cash remaining in the shop drawer after closing in INR." },
+        "note": { "type": "string", "description": "Optional closing note." },
+        "closedBy": { "type": "string", "description": "Counter staff name who recorded the closing." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update (FieldValue.serverTimestamp())." }
+      },
+      "required": ["userId", "closingDate", "openingCash", "cashTakenHome", "remainingCounterCash", "note", "closedBy", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/settings/{settingsId}": {
+      "schema": { "$ref": "#/entities/ShopSettings" },
+      "description": "Per-user shop branding and logo crop settings (document id: shop)."
+    },
+    "/users/{userId}/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/ShopCategory" },
+      "description": "Per-user customizable product categories (add, rename, delete)."
+    },
+    "/users/{userId}/expense_categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/ExpenseCategoryItem" },
+      "description": "Per-user customizable expense categories (add, rename, delete)."
+    },
+    "/users/{userId}/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Per-user stationery and book inventory catalog."
+    },
+    "/users/{userId}/sales/{saleId}": {
+      "schema": { "$ref": "#/entities/SaleRecord" },
+      "description": "Per-user counter sales ledger for daily and monthly profit analytics."
+    },
+    "/users/{userId}/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/ExpenseRecord" },
+      "description": "Per-user shop expense entries."
+    },
+    "/users/{userId}/stock_trips/{tripId}": {
+      "schema": { "$ref": "#/entities/StockTrip" },
+      "description": "Per-user wholesale market stock purchase trips."
+    },
+    "/users/{userId}/stock_trips/{tripId}/items/{itemId}": {
+      "schema": { "$ref": "#/entities/StockTripItem" },
+      "description": "Per-user line items bought during a stock purchase trip."
+    },
+    "/users/{userId}/activity_logs/{logId}": {
+      "schema": { "$ref": "#/entities/ActivityLog" },
+      "description": "Per-user immutable audit log of all staff entries and edits."
+    },
+    "/users/{userId}/customer_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/CustomerRequest" },
+      "description": "Per-user tracker of items customers are asking for at the counter."
+    },
+    "/users/{userId}/cash_closings/{dateId}": {
+      "schema": { "$ref": "#/entities/DailyCashClosing" },
+      "description": "Per-user daily counter cash closing settlements (document id: YYYY-MM-DD)."
+    }
+  }
+}

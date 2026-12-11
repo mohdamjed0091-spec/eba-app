@@ -1,0 +1,323 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop Settings — Everyday Book Agency</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="f14396e93c61dee5===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-blue': '#3A6CC9',
+        'brand-sage': '#549F89',
+        'brand-taupe': '#8D837C',
+        'light-primary': '#0A408F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2E58A8',
+        'light-on-primary-container': '#C2D2FF',
+        'light-secondary': '#176A57',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#A5F2D9',
+        'light-on-secondary-container': '#20715D',
+        'light-tertiary': '#6A3600',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDCC3',
+        'light-on-tertiary-container': '#2F1500',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-warning': '#904D00',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FFDCC3',
+        'light-on-warning-container': '#2F1500',
+        'light-background': '#FFF8F5',
+        'light-on-background': '#201A16',
+        'light-surface': '#FFF8F5',
+        'light-surface-dim': '#E4D8D0',
+        'light-surface-bright': '#FFF8F5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FEF1E9',
+        'light-surface-container': '#F8EBE3',
+        'light-surface-container-high': '#F3E6DD',
+        'light-surface-container-highest': '#EDE0D8',
+        'light-on-surface': '#201A16',
+        'light-surface-variant': '#E0E2EF',
+        'light-on-surface-variant': '#434651',
+        'light-outline': '#747783',
+        'light-outline-variant': '#C3C6D3',
+        'light-inverse-surface': '#362F2A',
+        'light-inverse-on-surface': '#FBEEE6',
+        'light-inverse-primary': '#AFC6FF',
+        'dark-primary': '#AFC6FF',
+        'dark-on-primary': '#002D6D',
+        'dark-primary-container': '#2E58A8',
+        'dark-on-primary-container': '#C2D2FF',
+        'dark-secondary': '#89D5BD',
+        'dark-on-secondary': '#00382C',
+        'dark-secondary-container': '#005E4B',
+        'dark-on-secondary-container': '#89D5BD',
+        'dark-tertiary': '#FFB780',
+        'dark-on-tertiary': '#4E2600',
+        'dark-tertiary-container': '#8D4900',
+        'dark-on-tertiary-container': '#FFC8A0',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-warning': '#FFB77D',
+        'dark-on-warning': '#4D2600',
+        'dark-warning-container': '#6E3900',
+        'dark-on-warning-container': '#FFDCC3',
+        'dark-background': '#18120E',
+        'dark-on-background': '#EDE0D8',
+        'dark-surface': '#18120E',
+        'dark-surface-dim': '#18120E',
+        'dark-surface-bright': '#3F3832',
+        'dark-surface-container-lowest': '#120D09',
+        'dark-surface-container-low': '#201A16',
+        'dark-surface-container': '#251E19',
+        'dark-surface-container-high': '#2F2923',
+        'dark-surface-container-highest': '#3B332E',
+        'dark-on-surface': '#EDE0D8',
+        'dark-surface-variant': '#434651',
+        'dark-on-surface-variant': '#C3C6D3',
+        'dark-outline': '#8D909D',
+        'dark-outline-variant': '#434651',
+        'dark-inverse-surface': '#EDE0D8',
+        'dark-inverse-on-surface': '#362F2A',
+        'dark-inverse-primary': '#325CAC',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;family=Commissioner:wght@400;500;600&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-md mx-auto bg-light-surface flex flex-col pb-24">
+
+    <!-- Contextual Header with Back Button -->
+    <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../quick-sale/QuickSale.html" aria-label="Back to Quick Sale" class="w-9 h-9 rounded-full bg-light-surface-container-low border border-light-outline-variant inline-flex items-center justify-center text-light-on-surface hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        </a>
+        <div>
+          <h1 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface leading-tight">Shop settings</h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Logo crop, resize &amp; store profile</p>
+        </div>
+      </div>
+      <span id="save-badge" class="hidden font-label text-label-md px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container">Saved</span>
+    </header>
+
+    <main class="flex-1 px-page-margin pt-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Interactive Logo Resize & Crop Card -->
+      <section aria-label="Logo resize and crop" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Shop logo crop &amp; resize</h2>
+          <button id="reset-logo" type="button" class="font-label text-label-md text-light-primary hover:underline">Reset</button>
+        </div>
+
+        <!-- Crop Preview Frame -->
+        <div class="flex flex-col items-center gap-gutter-md py-gutter-md bg-light-surface-container-low rounded-md border border-light-outline-variant">
+          <div id="crop-frame" class="w-36 h-36 rounded-full overflow-hidden bg-light-surface-container-lowest border-2 border-light-primary flex items-center justify-center relative">
+            <img id="logo-preview-img" src="https://lh3.googleusercontent.com/aida/ALJJyrBx7TgREtVsmPN1mu6qjJXP8o-zayiVCIgKweDJQL5PTsHZkbeFE_Zf6GnUMnhlznBUv6FNDv6VjS6nkyPg2gbOZtSXmJoYQ8htgPhmSaEY6MYua1hukJSSPJkUpHciBI5UdQ_VILnprM7oQQPXvuvbNJwMwUMEZBIc0926lTA3kh7-FirpEU38Pcs9-ou-DCEnesGDU8AEueWVjGcGcNX-vJzWXRYJCXZVZaUHnh_ZxMPJ-xdk80JByeec" alt="Everyday Book Agency logo preview" class="w-full h-full object-contain transition-transform duration-state-change" style="transform: scale(1.1) translate(0px, 0px);" data-stitch-original-src="f685a5b22331c540===../../uploads/eba-logo-png-20cd03.png">
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Adjust zoom, position, and frame shape</p>
+        </div>
+
+        <!-- Crop Shape Toggle -->
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Crop shape</span>
+          <div class="inline-flex p-gutter-xs rounded-full bg-light-surface-container border border-light-outline-variant">
+            <button id="shape-circle" type="button" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-primary font-label text-label-md">Circle</button>
+            <button id="shape-square" type="button" class="px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant font-label text-label-md">Square</button>
+          </div>
+        </div>
+
+        <!-- Resize / Zoom Slider -->
+        <label class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Logo zoom / resize</span>
+            <span id="zoom-val" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">1.10×</span>
+          </div>
+          <input id="zoom-slider" type="range" min="0.8" max="2.2" step="0.05" value="1.1" class="w-full accent-light-primary">
+        </label>
+
+        <!-- Horizontal & Vertical Crop Pan -->
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Pan left / right</span>
+            <input id="pan-x" type="range" min="-30" max="30" step="2" value="0" class="w-full accent-light-primary">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Pan up / down</span>
+            <input id="pan-y" type="range" min="-30" max="30" step="2" value="0" class="w-full accent-light-primary">
+          </label>
+        </div>
+
+        <button id="save-logo-btn" type="button" class="w-full py-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+          Save cropped logo
+        </button>
+      </section>
+
+      <!-- Store Name & Wordmark Card -->
+      <section aria-label="Store identity" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Store name &amp; wordmark</h2>
+        <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center justify-center">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrC2uCk_ymjXNOu8kcX8OQRNUVZHB80rAGGtsx0aSc4tiKMVYWzknQSXWfv5E6PUNVl6ELpkp9T_Bt9PQTvVeFMhKMq9ezngHYmzYA90N4Mbeh2GOPcsIYT3EfoaDFxqBBnYN0Rtvd1tMmZbyShtZ_q6XEQBW9HAd4sU6vRp7kURZvhC2AfgxaYPEzMMAQ39heriLMvRjvNb6OERmyVb0SrqTXAeEmguK9Ss7ga37RoEYW_lYTgwi2NPYOrm" alt="Everyday Book Agency wordmark" class="h-12 object-contain" data-stitch-original-src="1bc53bed6ac8df75===../../uploads/eba-name-png-e6da60.png">
+        </div>
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Display name</span>
+          <input type="text" value="Everyday Book Agency" class="w-full rounded-md bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-sm text-body-md text-light-on-surface">
+        </label>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar (Shared Shell) -->
+    <nav aria-label="Main navigation" class="fixed bottom-0 inset-x-0 z-30 bg-light-surface-container-lowest border-t border-light-outline-variant">
+      <div class="max-w-md mx-auto grid grid-cols-5 h-16">
+        <a href="../quick-sale/QuickSale.html" class="flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant hover:text-light-on-surface">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">point_of_sale</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Quick Sale</span>
+        </a>
+        <a href="../stock-purchase/StockPurchase.html" class="flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant hover:text-light-on-surface">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">local_shipping</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Stock In</span>
+        </a>
+        <a href="../inventory-margins/InventoryMargins.html" class="flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant hover:text-light-on-surface">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">inventory_2</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Inventory</span>
+        </a>
+        <a href="../expenses/Expenses.html" class="flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant hover:text-light-on-surface">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">receipt_long</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Expenses</span>
+        </a>
+        <a href="../profit-reports/ProfitReports.html" class="flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant hover:text-light-on-surface">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">bar_chart</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Reports</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const img = document.getElementById("logo-preview-img");
+      const frame = document.getElementById("crop-frame");
+      const zoomSlider = document.getElementById("zoom-slider");
+      const panX = document.getElementById("pan-x");
+      const panY = document.getElementById("pan-y");
+      const zoomVal = document.getElementById("zoom-val");
+      const saveBadge = document.getElementById("save-badge");
+
+      function updateTransform() {
+        const z = Number(zoomSlider.value);
+        const x = Number(panX.value);
+        const y = Number(panY.value);
+        zoomVal.textContent = z.toFixed(2) + "×";
+        img.style.transform = `scale(${z}) translate(${x}px, ${y}px)`;
+      }
+
+      zoomSlider.addEventListener("input", updateTransform);
+      panX.addEventListener("input", updateTransform);
+      panY.addEventListener("input", updateTransform);
+
+      document.getElementById("shape-circle").addEventListener("click", () => {
+        frame.classList.remove("rounded-xl");
+        frame.classList.add("rounded-full");
+        document.getElementById("shape-circle").className = "px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-primary font-label text-label-md";
+        document.getElementById("shape-square").className = "px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant font-label text-label-md";
+      });
+
+      document.getElementById("shape-square").addEventListener("click", () => {
+        frame.classList.remove("rounded-full");
+        frame.classList.add("rounded-xl");
+        document.getElementById("shape-square").className = "px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-primary font-label text-label-md";
+        document.getElementById("shape-circle").className = "px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant font-label text-label-md";
+      });
+
+      document.getElementById("reset-logo").addEventListener("click", () => {
+        zoomSlider.value = "1.1";
+        panX.value = "0";
+        panY.value = "0";
+        updateTransform();
+      });
+
+      document.getElementById("save-logo-btn").addEventListener("click", () => {
+        saveBadge.classList.remove("hidden");
+        setTimeout(() => saveBadge.classList.add("hidden"), 2000);
+      });
+    })();
+  </script>
+
+
+</body></html>

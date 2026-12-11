@@ -1,0 +1,526 @@
+<resources>
+    <string name="app_name">EBA</string>
+
+    <!-- Navigation & Header -->
+    <string name="nav_quick_sale">Quick Sale</string>
+    <string name="nav_sales">Sales</string>
+    <string name="nav_stock">Stock</string>
+    <string name="nav_stock_in">Stock In</string>
+    <string name="nav_inventory">Inventory</string>
+    <string name="nav_expenses">Expenses</string>
+    <string name="nav_reports">Reports</string>
+    <string name="subtitle_quick_sale">Quick counter sale</string>
+    <string name="subtitle_sales">Daily sales &amp; ledger</string>
+    <string name="subtitle_stock">Catalog &amp; market purchases</string>
+    <string name="subtitle_stock_in">Market stock purchase</string>
+    <string name="subtitle_inventory">Inventory &amp; margins</string>
+    <string name="subtitle_expenses">Daily &amp; monthly expenses</string>
+    <string name="subtitle_reports">Profit &amp; reports</string>
+    <string name="subtitle_settings">Logo crop, resize &amp; store profile</string>
+    <string name="cd_shop_logo">Everyday Book Agency logo</string>
+    <string name="cd_shop_wordmark">Everyday Book Agency wordmark</string>
+    <string name="cd_shop_settings">Shop settings</string>
+    <string name="cd_back">Back</string>
+    <string name="cd_close">Close</string>
+    <string name="cd_search">Search</string>
+    <string name="cd_decrease_qty">Decrease quantity</string>
+    <string name="cd_increase_qty">Increase quantity</string>
+    <string name="cd_sign_out">Sign out</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_title">Everyday Book Agency</string>
+    <string name="auth_subtitle">Counter POS, stock purchases, margins, and daily profit tracking synced safely to your account.</string>
+    <string name="auth_sign_in_google">Sign in with Google</string>
+    <string name="auth_checking_session">Signing you in…</string>
+    <string name="auth_error_missing_client_id">Google Sign-In configuration missing.</string>
+
+    <!-- Quick Sale -->
+    <string name="quick_sale_today_profit">Today\'s profit</string>
+    <string name="quick_sale_total_sales">Total sales</string>
+    <string name="quick_sale_items_sold">Items sold today</string>
+    <string name="quick_sale_search_hint">Search item to mark sold…</string>
+    <string name="quick_sale_section_title">Tap Sold on checkout</string>
+    <string name="quick_sale_btn_sold">Sold</string>
+    <string name="quick_sale_btn_empty">Empty</string>
+    <string name="quick_sale_out_of_stock">Out of stock</string>
+    <string name="quick_sale_empty_filter">No matching stationery items</string>
+    <string name="quick_sale_sort_smart">Smart</string>
+    <string name="quick_sale_sort_az">A–Z</string>
+    <string name="quick_sale_smart_active_hint">Auto-sorted by your top sellers &amp; today\'s demand</string>
+    <string name="quick_sale_smart_learning_hint">Auto-learns your most selling items as you bill</string>
+    <string name="quick_sale_empty_catalog_title">Start by adding your SKUs</string>
+    <string name="quick_sale_empty_catalog_subtitle">All sales and amounts are at ₹0. Add your stationery items first so you can tap Sold at the counter.</string>
+    <string name="quick_sale_add_first_sku">Add your first SKU</string>
+
+    <!-- Categories -->
+    <string name="cat_all">All items</string>
+    <string name="cat_notebooks">Notebooks</string>
+    <string name="cat_pens">Pens</string>
+    <string name="cat_office">Office</string>
+    <string name="cat_art">Art &amp; Craft</string>
+
+    <!-- Stock Purchase -->
+    <string name="stock_trip_total_expense">Trip total expense</string>
+    <string name="stock_cost_label">Stock cost</string>
+    <string name="stock_transport_extra">Transport/extra</string>
+    <string name="stock_new_skus">New SKUs</string>
+    <string name="stock_log_market_trip">Log market trip</string>
+    <string name="stock_step_hint">Step 1: Date &amp; items</string>
+    <string name="stock_purchase_date">Purchase date</string>
+    <string name="stock_travel_extra">Travel / extra (₹)</string>
+    <string name="stock_supplier_note">Market / supplier note</string>
+    <string name="stock_mode_existing">Restock existing</string>
+    <string name="stock_mode_new">Add new SKU</string>
+    <string name="stock_select_item">Select inventory item</string>
+    <string name="stock_qty_brought">Qty brought</string>
+    <string name="stock_rate_unit">Rate / unit (₹)</string>
+    <string name="stock_add_to_trip">+ Add to trip &amp; increase stock</string>
+    <string name="stock_new_sku_name">New SKU name</string>
+    <string name="stock_new_sku_placeholder">e.g., Faber-Castell Highlighter Set</string>
+    <string name="stock_cost_short">Cost (₹)</string>
+    <string name="stock_sell_short">Sell (₹)</string>
+    <string name="stock_qty_short">Qty</string>
+    <string name="stock_create_new_sku">+ Create new SKU &amp; add to trip</string>
+    <string name="stock_previous_trips">Previous trips</string>
+    <string name="stock_badge_new_sku">New SKU</string>
+
+    <!-- Inventory & Margins -->
+    <string name="inv_total_skus">Total SKUs</string>
+    <string name="inv_low_stock">Low stock</string>
+    <string name="inv_avg_margin">Avg margin</string>
+    <string name="inv_product_catalog">Product catalog</string>
+    <string name="inv_add_product">Add product</string>
+    <string name="inv_search_hint">Search by product name or SKU…</string>
+    <string name="inv_filter_all">All items</string>
+    <string name="inv_filter_low">Low stock (≤5)</string>
+    <string name="inv_filter_high_margin">30%+ margin</string>
+    <string name="inv_cost">Cost</string>
+    <string name="inv_selling">Selling</string>
+    <string name="inv_modal_title">Add stationery item</string>
+    <string name="inv_product_name">Product name</string>
+    <string name="inv_product_name_placeholder">e.g., Reynolds Trimax Blue</string>
+    <string name="inv_cost_price">Cost price (₹)</string>
+    <string name="inv_selling_price">Selling price (₹)</string>
+    <string name="inv_calculated_margin">Calculated margin</string>
+    <string name="inv_opening_stock">Opening stock (units)</string>
+    <string name="inv_category_label">Category</string>
+    <string name="inv_save_product">Save product</string>
+
+    <!-- Expenses -->
+    <string name="exp_tab_daily">Daily</string>
+    <string name="exp_tab_monthly">Monthly</string>
+    <string name="exp_today_total_label">Today\'s expenses</string>
+    <string name="exp_month_total_label">Monthly expenses</string>
+    <string name="exp_record_btn">Record expense</string>
+    <string name="exp_today_entries">Today\'s entries</string>
+    <string name="exp_monthly_ledger">Monthly ledger</string>
+    <string name="exp_modal_title">Record shop expense</string>
+    <string name="exp_title_label">Expense title</string>
+    <string name="exp_title_placeholder">e.g., Courier charges, Tea &amp; snacks</string>
+    <string name="exp_amount_label">Amount (₹)</string>
+    <string name="exp_category_label">Category</string>
+    <string name="exp_save_btn">Save expense</string>
+
+    <!-- Profit & Reports -->
+    <string name="rep_tab_today">Today</string>
+    <string name="rep_tab_pick_date">Pick Date</string>
+    <string name="rep_tab_month">This month</string>
+    <string name="rep_today_net_profit">Today\'s net profit</string>
+    <string name="rep_gross_sales">Gross sales</string>
+    <string name="rep_item_margin">Item margin</string>
+    <string name="rep_expenses">Expenses</string>
+    <string name="rep_units_sold_summary">%1$d units sold in this period</string>
+    <string name="rep_healthy">Healthy</string>
+    <string name="rep_tight">Tight</string>
+    <string name="rep_loss">Deficit</string>
+    <string name="rep_margin_vs_expenses">Margin vs expenses</string>
+    <string name="rep_top_margin_earners">Top margin earners</string>
+    <string name="rep_date_breakdown_title">Sales &amp; expenses • %1$s</string>
+    <string name="rep_date_sales_section">Sales entries</string>
+    <string name="rep_date_expenses_section">Expenses</string>
+    <string name="rep_date_no_sales">No sales recorded for this date.</string>
+    <string name="rep_date_no_expenses">No expenses recorded for this date.</string>
+
+    <!-- Date Picker Navigator -->
+    <string name="cd_previous_date">Previous date</string>
+    <string name="cd_next_date">Next date</string>
+    <string name="cd_pick_date">Choose specific date</string>
+    <string name="date_shortcut_yesterday">Yesterday</string>
+    <string name="date_shortcut_today">Today</string>
+    <string name="date_shortcut_calendar">Calendar</string>
+    <string name="date_picker_confirm">Select</string>
+
+    <!-- Shop Settings -->
+    <string name="settings_title">Shop settings</string>
+    <string name="settings_saved">Saved</string>
+    <string name="settings_logo_section">Shop logo crop &amp; resize</string>
+    <string name="settings_reset">Reset</string>
+    <string name="settings_adjust_hint">Adjust zoom, position, and frame shape</string>
+    <string name="settings_crop_shape">Crop shape</string>
+    <string name="settings_shape_circle">Circle</string>
+    <string name="settings_shape_square">Square</string>
+    <string name="settings_logo_zoom">Logo zoom / resize</string>
+    <string name="settings_pan_x">Pan left / right</string>
+    <string name="settings_pan_y">Pan up / down</string>
+    <string name="settings_save_logo">Save cropped logo</string>
+    <string name="settings_identity_section">Store name &amp; wordmark</string>
+    <string name="settings_display_name">Display name</string>
+    <string name="settings_account_section">Account</string>
+    <string name="settings_sign_out">Sign out of Google</string>
+    <string name="settings_choose_logo_photo">Choose logo from gallery</string>
+    <string name="settings_browse_logo_files">Or browse files</string>
+    <string name="settings_loading_logo">Loading selected logo…</string>
+    <string name="settings_logo_ready_hint">Logo loaded! Adjust zoom/pan &amp; tap Save cropped logo</string>
+    <string name="settings_use_default_logo">Use default logo</string>
+    <string name="settings_logo_everywhere_note">Saved logo applies to the opening screen and top bar across all shop phones.</string>
+    <string name="settings_staff_section">Counter staff on this phone</string>
+    <string name="settings_staff_change">Switch</string>
+    <string name="settings_reset_data_title">Fresh start</string>
+    <string name="settings_reset_data_subtitle">Clear all sales, SKUs, expenses, stock trips, and logs back to ₹0. Your store name and custom logo stay saved.</string>
+    <string name="settings_reset_data_btn">Reset all entries to ₹0</string>
+    <string name="settings_reset_dialog_title">Reset all shop entries to ₹0?</string>
+    <string name="settings_reset_dialog_message">This permanently deletes all sales, SKUs, expenses, stock trips, customer requests, and history logs across all phones. Your store name and logo will be kept.</string>
+    <string name="settings_reset_dialog_confirm">Yes, reset to ₹0</string>
+    <string name="retry">Retry</string>
+
+    <!-- Opening Splash -->
+    <string name="splash_tagline">Counter POS &amp; Profit Ledger</string>
+
+    <!-- Salesman Switcher -->
+    <string name="staff_select_prompt">Select staff</string>
+    <string name="staff_counter_prefix">Counter: %1$s</string>
+    <string name="staff_picker_title">Who is at the counter?</string>
+    <string name="staff_picker_subtitle">Every sale, stock entry, expense, and edit made on this phone will be saved under the selected name.</string>
+    <string name="staff_currently_active">Active on this phone</string>
+    <string name="staff_tap_to_select">Tap to record entries under this name</string>
+    <string name="cd_switch_salesman">Switch active salesman</string>
+    <string name="cd_activity_history">Open activity history</string>
+
+    <!-- Activity History -->
+    <string name="history_button_label">History</string>
+    <string name="history_title">Activity history</string>
+    <string name="history_subtitle">All entries &amp; edits across all staff</string>
+    <string name="history_staff_overview">Activity by staff</string>
+    <string name="history_all_staff">All staff</string>
+    <string name="history_type_all">All</string>
+    <string name="history_type_sales">Sales</string>
+    <string name="history_type_stock">Stock In</string>
+    <string name="history_type_inventory">Inventory</string>
+    <string name="history_type_expenses">Expenses</string>
+    <string name="history_type_edits">Edits</string>
+    <string name="history_recent_entries">Activity feed</string>
+    <string name="history_empty_title">No matching activities</string>
+    <string name="history_empty_subtitle">Entries and edits by your staff will appear here live.</string>
+    <string name="history_type_demand">Demand</string>
+
+    <!-- Charts & Analytics -->
+    <string name="chart_sales_by_staff_title">Sales by counter staff</string>
+    <string name="chart_sales_today_subtitle">Today\'s counter totals • Active: %1$s</string>
+    <string name="chart_sales_week_subtitle">Last 7 days sales • Active: %1$s</string>
+    <string name="chart_period_today">Today</string>
+    <string name="chart_period_weekly">Weekly (7d)</string>
+    <string name="chart_filter_all_staff">All staff</string>
+    <string name="chart_filter_only_active">Only %1$s</string>
+    <string name="chart_active_tag">Active</string>
+    <string name="chart_top_selling_title">Most selling items</string>
+    <string name="chart_top_selling_subtitle">Ranked by monthly units sold &amp; profit</string>
+    <string name="chart_metric_units">Units sold</string>
+    <string name="chart_metric_profit">Profit (₹)</string>
+    <string name="chart_no_sales_yet">Record sales to see top-selling items here.</string>
+
+    <!-- Customer Demand Tracker -->
+    <string name="demand_chart_title">What customers are asking</string>
+    <string name="demand_chart_subtitle">Most requested items at the counter</string>
+    <string name="demand_log_btn">Log ask</string>
+    <string name="demand_empty_message">No customer requests logged yet. Tap Log ask when a customer asks for an item.</string>
+    <string name="demand_modal_add_title">Log customer request</string>
+    <string name="demand_modal_edit_title">Edit customer request</string>
+    <string name="demand_item_label">Item customer asked for</string>
+    <string name="demand_item_placeholder">e.g., NCERT Class 10 Science Guide</string>
+    <string name="demand_asks_label">Times asked</string>
+    <string name="demand_note_label">Customer note (optional)</string>
+    <string name="demand_note_placeholder">e.g., Exam season, urgent need</string>
+    <string name="demand_status_label">Status</string>
+    <string name="demand_save_btn">Save request</string>
+    <string name="demand_delete_title">Delete customer request?</string>
+
+    <!-- Entry Edit / Delete & Timestamps -->
+    <string name="quick_sale_today_entries_title">Today\'s sales entries</string>
+    <string name="quick_sale_today_entries_hint">Fix mistakes or delete entries anytime</string>
+    <string name="quick_sale_no_today_entries">No sales logged today yet.</string>
+    <string name="edit_sale_title">Edit sale entry</string>
+    <string name="edit_sale_qty_label">Quantity sold</string>
+    <string name="edit_sale_price_label">Selling price / unit (₹)</string>
+    <string name="edit_staff_label">Salesman</string>
+    <string name="edit_save_changes">Save changes</string>
+    <string name="edit_expense_title">Edit expense entry</string>
+    <string name="edit_product_title">Edit product details</string>
+    <string name="edit_stock_label">Current stock (units)</string>
+    <string name="edit_trip_item_title">Edit stock purchase entry</string>
+    <string name="delete_entry_confirm">Delete</string>
+    <string name="cancel_action">Cancel</string>
+    <string name="delete_sale_title">Delete this sale entry?</string>
+    <string name="delete_sale_message">Deleting this sale removes %1$s from today\'s totals and restores %2$d units to stock.</string>
+    <string name="delete_expense_title">Delete this expense?</string>
+    <string name="delete_expense_message">This will remove %1$s (%2$s) from your expense ledger.</string>
+    <string name="delete_product_title">Delete this product?</string>
+    <string name="delete_product_message">Remove %1$s from your inventory catalog? Past sales remain in history.</string>
+    <string name="delete_trip_item_title">Delete this stock entry?</string>
+    <string name="delete_trip_item_message">Removing %1$d× %2$s will also subtract those units from matching catalog stock.</string>
+    <string name="cd_edit_entry">Edit entry</string>
+    <string name="cd_delete_entry">Delete entry</string>
+
+    <!-- AI Shop Advisor -->
+    <string name="ai_pill_label">AI</string>
+    <string name="cd_open_ai_advisor">Open AI Shop Advisor</string>
+    <string name="ai_screen_title">Shop AI Assistant</string>
+    <string name="ai_screen_subtitle">Insights &amp; quick edits with your confirmation</string>
+    <string name="ai_brief_title">Smart Shop Brief</string>
+    <string name="ai_brief_analyze_btn">Analyze live shop data</string>
+    <string name="ai_brief_refresh_btn">Refresh brief</string>
+    <string name="ai_brief_loading">Analyzing your live sales, stock &amp; customer asks…</string>
+    <string name="ai_brief_idle_hint">Tap below to get instant restock alerts, top-demand suggestions, and profit tips based on your live ledger.</string>
+    <string name="ai_section_restock">Urgent Restock Alerts</string>
+    <string name="ai_section_demand">Top Demand Opportunities</string>
+    <string name="ai_section_profit_tip">Smart Profit Tip</string>
+    <string name="ai_ask_title">Ask or tell AI to update entries</string>
+    <string name="ai_action_capability_hint">You can ask insights or say things like "Add tea expense ₹60" or "Edit notebook sell price to ₹70" — AI always asks you to confirm first.</string>
+    <string name="ai_ask_hint">Ask insights or tell AI to add/edit entries…</string>
+    <string name="ai_thinking">Understanding your request…</string>
+    <string name="ai_confirm_changes_header">Review &amp; confirm changes</string>
+    <string name="ai_confirm_apply_btn">Confirm &amp; Apply</string>
+    <string name="ai_applying_changes">Applying changes to ledger…</string>
+    <string name="ai_changes_applied">Changes applied successfully.</string>
+    <string name="ai_changes_cancelled">Cancelled — no changes were made.</string>
+    <string name="cd_send_ai_message">Send message to AI</string>
+    <string name="ai_reports_banner_title">Shop AI Assistant</string>
+    <string name="ai_reports_banner_subtitle">Get profit insights or ask AI to add/edit entries</string>
+    <string name="ai_reports_banner_cta">Open AI</string>
+
+    <!-- Stock Hub Toggle -->
+    <string name="stock_tab_catalog">Catalog</string>
+    <string name="stock_tab_purchase">Stock In</string>
+
+    <!-- Cash / UPI / Split Payment Popup & Badges -->
+    <string name="payment_mode_label">Payment mode</string>
+    <string name="payment_mode_cash">Cash</string>
+    <string name="payment_mode_upi">UPI / Bank</string>
+    <string name="payment_mode_split">Split</string>
+    <string name="payment_checkout_title">Payment received via</string>
+    <string name="payment_cash_amount_label">Cash amount (₹)</string>
+    <string name="payment_upi_amount_label">UPI / Bank (₹)</string>
+    <string name="payment_split_hint">Enter Cash or UPI — the other side auto-calculates.</string>
+    <string name="payment_split_error">Cash + UPI must equal %1$s (both above ₹0)</string>
+    <string name="payment_cash_destination">Adds %1$s to Cash in Counter</string>
+    <string name="payment_upi_destination">Adds %1$s to Bank (UPI) total</string>
+    <string name="payment_confirm_cash">Confirm Cash Sale • %1$s</string>
+    <string name="payment_confirm_upi">Confirm UPI Sale • %1$s</string>
+    <string name="payment_confirm_split">Confirm Split Sale • %1$s</string>
+    <string name="exp_payment_mode_label">Paid from</string>
+    <string name="exp_paid_cash">Counter Cash</string>
+    <string name="exp_paid_upi">Bank / UPI</string>
+
+    <!-- Dedicated Sales Tab & Shop Closing -->
+    <string name="sales_tab_today">Today</string>
+    <string name="sales_tab_pick_date">Pick Date</string>
+    <string name="sales_cash_bank_title">Bank &amp; Counter Cash</string>
+    <string name="sales_today_bank">Today Bank (UPI)</string>
+    <string name="sales_date_bank">Bank (UPI) Sales</string>
+    <string name="sales_today_cash">Today Cash</string>
+    <string name="sales_date_cash">Cash Sales</string>
+    <string name="sales_cash_in_counter">Cash in Counter</string>
+    <string name="sales_cash_in_bank">Cash in Bank</string>
+    <string name="sales_closing_title">Shop Closing • Counter Cash</string>
+    <string name="sales_closing_status_closed">Closed</string>
+    <string name="sales_closing_status_open">Open</string>
+    <string name="sales_closing_opening">Opening</string>
+    <string name="sales_closing_taken_home">Taken Home</string>
+    <string name="sales_closing_left_counter">In Counter</string>
+    <string name="sales_closing_btn_close">Close Shop / Settle Cash</string>
+    <string name="sales_closing_btn_edit">Edit Shop Closing</string>
+    <string name="sales_closing_modal_title">Close Shop • Counter Cash</string>
+    <string name="sales_closing_modal_subtitle">Enter cash taken home today. Remaining cash stays in the counter and carries forward as tomorrow\'s opening.</string>
+    <string name="sales_closing_opening_input">Opening cash in counter (₹)</string>
+    <string name="sales_closing_home_input">Cash taken home (₹)</string>
+    <string name="sales_closing_note_input">Closing note (optional)</string>
+    <string name="sales_closing_note_placeholder">e.g., Kept ₹2,000 change for morning</string>
+    <string name="sales_closing_available_label">Counter cash available</string>
+    <string name="sales_closing_remaining_preview">Remaining in counter</string>
+    <string name="sales_closing_save_btn">Save Shop Closing</string>
+    <string name="sales_entries_on_date">Sales on %1$s</string>
+    <string name="sales_no_entries_for_date">No sales logged for this date.</string>
+
+    <!-- Custom Product Categories -->
+    <string name="categories_all_items">All items</string>
+    <string name="categories_manage_chip">Categories</string>
+    <string name="categories_add_new_chip">+ New</string>
+    <string name="categories_sheet_title">Manage Categories</string>
+    <string name="categories_sheet_subtitle">Add new categories, rename labels, or remove defaults anytime</string>
+    <string name="categories_add_placeholder">e.g., Guides, School Bags, Geometry…</string>
+    <string name="categories_add_button">Add</string>
+    <string name="categories_empty_hint">No categories yet. Add your first category above to organize your SKUs.</string>
+    <string name="categories_delete_title">Delete "%1$s"?</string>
+    <string name="categories_delete_message_with_items">%1$d product(s) currently use this category. They will NOT be deleted and will stay visible under All items.</string>
+    <string name="categories_delete_message_empty">Remove this category label from your shop? You can add it again anytime.</string>
+    <string name="cd_edit_category">Rename category</string>
+    <string name="cd_delete_category">Delete category</string>
+
+    <!-- Box / Pack Pricing & Past-Date Entries -->
+    <string name="date_change_short">Change</string>
+    <string name="inv_cost_per_pc">Cost/pc</string>
+    <string name="inv_selling_per_pc">Sell/pc</string>
+    <string name="pack_pricing_mode_label">Pricing mode</string>
+    <string name="pack_mode_single">Single Piece</string>
+    <string name="pack_mode_box">Box / Pack</string>
+    <string name="pack_cost_label">Box / pack cost (₹)</string>
+    <string name="pack_units_inside_label">Pieces in 1 box</string>
+    <string name="pack_sell_per_piece_label">Sell price / pc (₹)</string>
+    <string name="pack_opening_boxes_label">Opening boxes</string>
+    <string name="edit_stock_pieces_label">Current stock (pieces)</string>
+    <string name="pack_auto_cost_label">Auto cost / piece</string>
+    <string name="pack_opening_stock_helper">Opening stock: %1$d box × %2$d = %3$d pcs</string>
+
+    <string name="stock_save_trip_to_history">Save Trip to History</string>
+    <string name="stock_by_pieces_tab">By Pieces</string>
+    <string name="stock_boxes_brought">Boxes brought</string>
+    <string name="stock_rate_per_box">Rate / box (₹)</string>
+    <string name="stock_add_past_trip">Add Past Trip</string>
+    <string name="stock_previous_trips_empty">No previous trips saved yet. Tap Add Past Trip to record an older market purchase or save your active trip.</string>
+    <string name="delete_past_trip_title">Delete this market trip?</string>
+    <string name="delete_past_trip_message">Remove market trip from %1$s (%2$s) from your trip history?</string>
+    <string name="edit_past_trip_title">Edit past market trip</string>
+    <string name="add_past_trip_title">Add past market trip</string>
+    <string name="past_trip_supplier_placeholder">e.g., Wholesale stationery market</string>
+    <string name="past_trip_stock_spend_label">Stock spend (₹)</string>
+    <string name="past_trip_summary_label">Items / bill summary (optional)</string>
+    <string name="past_trip_summary_placeholder">e.g., 12 pencil boxes, 50 registers, glue sticks</string>
+    <string name="save_past_trip_action">Save market trip</string>
+
+    <string name="exp_tab_all">All</string>
+    <string name="exp_all_total_label">All recorded expenses</string>
+    <string name="exp_all_ledger">All expense entries</string>
+    <string name="exp_date_label">Expense date</string>
+
+    <string name="sales_add_entry_btn">Add Sale</string>
+    <string name="sales_add_modal_title">Add sale entry</string>
+    <string name="sales_date_label">Sale date</string>
+    <string name="sales_item_source_catalog">From Catalog</string>
+    <string name="sales_item_source_custom">Custom Item</string>
+    <string name="sales_custom_item_label">Item name</string>
+    <string name="sales_custom_item_placeholder">e.g., Apsara Pencil / Register</string>
+    <string name="sales_unit_cost_label">Cost / pc (₹)</string>
+    <string name="sales_deduct_stock_label">Deduct from current stock</string>
+    <string name="sales_deduct_stock_hint">Turn off for past dates if shelf stock is already counted</string>
+    <string name="sales_save_entry_btn">Save sale entry</string>
+
+    <!-- Split Expenses & Expense Categories -->
+    <string name="exp_paid_split">Split</string>
+    <string name="exp_cash_paid_label">Cash paid (₹)</string>
+    <string name="exp_upi_paid_label">UPI / Bank paid (₹)</string>
+    <string name="exp_categories_sheet_title">Expense Categories</string>
+    <string name="exp_categories_sheet_subtitle">Add custom categories, rename labels, or delete defaults anytime</string>
+    <string name="exp_categories_add_placeholder">e.g., Market Trip, Auto Fare, Tea…</string>
+    <string name="exp_categories_empty_hint">No expense categories yet. Add your first category above.</string>
+    <string name="exp_categories_delete_message_with_items">%1$d expense(s) currently use this category. Past expenses will NOT be deleted.</string>
+    <string name="exp_categories_manage_short">Edit</string>
+
+    <!-- Day Total Sale & All Past Sales -->
+    <string name="sales_tab_all">All Sales</string>
+    <string name="sales_all_header">All sales history</string>
+    <string name="sales_all_empty">No sales recorded yet. Use Day Total or Add Item to log a sale for today or any past date.</string>
+    <string name="sales_all_total_label">All recorded sales</string>
+    <string name="sales_add_day_total_btn">Day Total</string>
+    <string name="sales_add_item_btn">Add Item</string>
+    <string name="day_total_modal_title">Add Total Day Sale</string>
+    <string name="day_total_edit_title">Edit Total Day Sale</string>
+    <string name="day_total_modal_subtitle">Too busy to log each item? Enter total Cash and Bank / UPI sales for this date directly.</string>
+    <string name="day_total_cash_label">Cash sales (₹)</string>
+    <string name="day_total_upi_label">Bank / UPI sales (₹)</string>
+    <string name="day_total_auto_total_label">Total day sale</string>
+    <string name="day_total_est_profit_label">Est. profit (₹, optional)</string>
+    <string name="day_total_est_profit_hint">Leave blank or tap a margin % to track profit</string>
+    <string name="day_total_note_label">Label / note (optional)</string>
+    <string name="day_total_note_placeholder">e.g., Day Total Sale / Busy Sunday Counter</string>
+    <string name="day_total_default_name">Day Total Sale</string>
+    <string name="day_total_save_btn">Save Day Total Sale</string>
+    <string name="day_total_badge">Day Total</string>
+    <string name="delete_day_total_message">Deleting this day total removes %1$s from %2$s totals (stock is unchanged).</string>
+
+    <!-- Reports Periods & Date Range Controls -->
+    <string name="rep_tab_day">Day</string>
+    <string name="rep_tab_week">Week</string>
+    <string name="rep_tab_month_short">Month</string>
+    <string name="rep_tab_range">Range</string>
+    <string name="rep_tab_lifetime">Lifetime</string>
+    <string name="range_from_label">From</string>
+    <string name="range_to_label">To</string>
+    <string name="range_preset_7d">Last 7d</string>
+    <string name="range_preset_30d">Last 30d</string>
+    <string name="range_preset_this_month">This month</string>
+    <string name="range_preset_last_month">Last month</string>
+    <string name="sales_tab_range">Range</string>
+    <string name="sales_tab_date_short">Date</string>
+    <string name="sales_tab_all_short">All</string>
+    <string name="exp_tab_range">Range</string>
+    <string name="exp_tab_date_short">Date</string>
+    <string name="rep_cash_bank_flow_title">Cash &amp; Bank / UPI</string>
+    <string name="rep_expense_breakdown_title">Expenses by Category</string>
+    <string name="rep_period_ledger_title">All Sales &amp; Expenses</string>
+    <string name="rep_ledger_sales_tab">Sales (%1$d)</string>
+    <string name="rep_ledger_expenses_tab">Expenses (%1$d)</string>
+    <string name="rep_ledger_both_tab">Both</string>
+    <string name="rep_no_sales_period">No sales recorded in this period.</string>
+    <string name="rep_no_expenses_period">No expenses recorded in this period.</string>
+    <string name="rep_lifetime_net_profit">Lifetime net profit</string>
+    <string name="rep_top_items_period_title">Top Items in Period</string>
+    <string name="rep_cash_sales">Cash sales</string>
+    <string name="rep_cash_expenses">Cash exp</string>
+    <string name="rep_upi_sales">Bank / UPI sales</string>
+    <string name="rep_upi_expenses">UPI exp</string>
+    <string name="rep_net_cash_flow">Net cash flow</string>
+    <string name="rep_net_bank_flow">Net bank flow</string>
+    <string name="rep_show_less">Show fewer entries</string>
+    <string name="rep_show_all_entries">Show all %1$d entries</string>
+    <string name="rep_lifetime_banner_title">Entire Business Lifetime</string>
+    <string name="rep_net_profit_label">Net profit</string>
+    <string name="sales_entries_in_range">Sales • %1$s</string>
+    <string name="sales_no_entries_for_range">No sales recorded in this date range.</string>
+    <string name="sales_closing_row_opening">Opening cash</string>
+    <string name="sales_closing_row_cash_sales">Cash sales</string>
+    <string name="sales_closing_deduct_exp_title">Deduct cash expenses</string>
+    <string name="sales_closing_deduct_exp_hint">Turn off if paid from pocket</string>
+
+    <!-- In-App Update Banner & Settings -->
+    <string name="update_banner_title">Update available</string>
+    <string name="update_banner_title_version">Update available • v%1$s</string>
+    <string name="update_banner_default_note">Tap Update to download &amp; install the latest EBA build right inside the app.</string>
+    <string name="update_banner_btn">Update</string>
+    <string name="update_banner_btn_install">Install</string>
+    <string name="update_banner_downloading">Downloading…</string>
+    <string name="update_banner_downloading_percent">%1$d%%</string>
+    <string name="update_banner_ready_note">Update downloaded. Tap Install to apply and restart EBA.</string>
+    <string name="update_download_failed_http">Update download failed (HTTP %1$d).</string>
+    <string name="update_download_failed_generic">Could not download update APK.</string>
+    <string name="update_allow_unknown_sources">Allow "Install unknown apps" for EBA, then tap Install again.</string>
+    <string name="update_install_failed">Could not open Android package installer.</string>
+    <string name="cd_dismiss_update_banner">Dismiss update banner</string>
+    <string name="cd_update_available_icon">App update available</string>
+    <string name="settings_update_section">App updates (all phones)</string>
+    <string name="settings_update_installed">Installed: v%1$s (Build %2$d)</string>
+    <string name="settings_update_status_live">Banner live</string>
+    <string name="settings_update_status_none">No update set</string>
+    <string name="settings_update_subtitle">Upload your latest APK to Google Drive or Firebase App Distribution and paste the https:// link below. All staff phones will see a one-tap Update banner.</string>
+    <string name="settings_update_url_label">APK download link (https://)</string>
+    <string name="settings_update_url_placeholder">https://drive.google.com/…</string>
+    <string name="settings_update_version_label">Version label</string>
+    <string name="settings_update_version_placeholder">e.g., 1.1</string>
+    <string name="settings_update_build_label">Build # (optional)</string>
+    <string name="settings_update_build_placeholder">e.g., 2</string>
+    <string name="settings_update_notes_label">What\'s new (optional)</string>
+    <string name="settings_update_notes_placeholder">e.g., Offline fix &amp; cleaner reports</string>
+    <string name="settings_update_publish_btn">Publish update banner</string>
+    <string name="settings_update_open_btn">Download now</string>
+    <string name="settings_update_clear_btn">Hide banner</string>
+    <string name="settings_update_url_error">Link must start with https://</string>
+    <string name="update_open_browser_error">Could not open download link in browser.</string>
+</resources>
