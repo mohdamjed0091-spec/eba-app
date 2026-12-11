@@ -98,10 +98,6 @@ class MainActivity : ComponentActivity() {
 @Composable
 private fun EverydayBookAgencyAppEntry() {
     val context = LocalContext.current
-    val updateScope = rememberCoroutineScope()
-    var inAppUpdateState by remember(data.settings.updateFingerprint) {
-        mutableStateOf<InAppUpdateState>(InAppUpdateState.Idle)
-    }
     val localPrefs = remember(context) { LocalShopPrefs(context.applicationContext) }
     val cachedSettings by localPrefs.cachedSettings.collectAsStateWithLifecycle()
     var showOpeningSplash by remember { mutableStateOf(true) }
@@ -172,10 +168,6 @@ private fun AuthenticatedShopApp(
     cachedSettings: ShopSettings
 ) {
     val context = LocalContext.current
-    val updateScope = rememberCoroutineScope()
-    var inAppUpdateState by remember(data.settings.updateFingerprint) {
-        mutableStateOf<InAppUpdateState>(InAppUpdateState.Idle)
-    }
     val scope = rememberCoroutineScope()
     val credentialManager = remember(context) { CredentialManager.create(context) }
 
