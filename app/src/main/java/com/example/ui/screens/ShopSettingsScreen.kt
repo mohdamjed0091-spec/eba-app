@@ -32,7 +32,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.outlined.Logout
 import androidx.compose.material.icons.outlined.AddPhotoAlternate
-import androidx.compose.material.icons.outlined.DeleteSweep
 import androidx.compose.material.icons.outlined.OpenInBrowser
 import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material.icons.outlined.SystemUpdate
@@ -109,7 +108,6 @@ fun ShopSettingsScreen(
         updateDownloadUrl: String,
         updateNotes: String
     ) -> Unit,
-    onResetAllData: () -> Unit,
     onSignOut: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -134,7 +132,6 @@ fun ShopSettingsScreen(
     }
     var isProcessingPhoto by remember { mutableStateOf(false) }
     var hasNewlyLoadedLogo by remember { mutableStateOf(false) }
-    var showResetConfirmDialog by remember { mutableStateOf(false) }
 
     val handlePickedUri: (android.net.Uri?) -> Unit = { uri ->
         if (uri != null) {
@@ -928,56 +925,6 @@ fun ShopSettingsScreen(
                 }
             }
 
-            // Reset Shop Data Card (clears all amounts/entries to ₹0 while preserving logo)
-            item(key = "reset_data_card") {
-                Surface(
-                    shape = RoundedCornerShape(16.dp),
-                    color = MaterialTheme.colorScheme.surfaceContainerLowest,
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Column(
-                        modifier = Modifier.padding(16.dp),
-                        verticalArrangement = Arrangement.spacedBy(10.dp)
-                    ) {
-                        Text(
-                            text = stringResource(R.string.settings_reset_data_title),
-                            style = MaterialTheme.typography.headlineSmall,
-                            color = MaterialTheme.colorScheme.onSurface
-                        )
-                        Text(
-                            text = stringResource(R.string.settings_reset_data_subtitle),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                        OutlinedButton(
-                            onClick = { showResetConfirmDialog = true },
-                            enabled = !isSubmitting,
-                            shape = CircleShape,
-                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.error.copy(alpha = 0.5f)),
-                            colors = ButtonDefaults.outlinedButtonColors(
-                                contentColor = MaterialTheme.colorScheme.error
-                            ),
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(48.dp)
-                                .testTag("reset_all_data_button")
-                        ) {
-                            Icon(
-                                imageVector = Icons.Outlined.DeleteSweep,
-                                contentDescription = null,
-                                modifier = Modifier.size(18.dp)
-                            )
-                            Spacer(modifier = Modifier.width(8.dp))
-                            Text(
-                                text = stringResource(R.string.settings_reset_data_btn),
-                                style = MaterialTheme.typography.labelLarge
-                            )
-                        }
-                    }
-                }
-            }
-
             // Account & Sign Out Card
             item(key = "account_card") {
                 Surface(
@@ -1029,32 +976,5 @@ fun ShopSettingsScreen(
                 }
             }
         }
-    }
-
-    if (showResetConfirmDialog) {
-        AlertDialog(
-            onDismissRequest = { showResetConfirmDialog = false },
-            title = { Text(stringResource(R.string.settings_reset_dialog_title)) },
-            text = { Text(stringResource(R.string.settings_reset_dialog_message)) },
-            confirmButton = {
-                TextButton(
-                    onClick = {
-                        showResetConfirmDialog = false
-                        onResetAllData()
-                    },
-                    modifier = Modifier.testTag("confirm_reset_all_data_button")
-                ) {
-                    Text(
-                        text = stringResource(R.string.settings_reset_dialog_confirm),
-                        color = MaterialTheme.colorScheme.error
-                    )
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { showResetConfirmDialog = false }) {
-                    Text(stringResource(R.string.cancel_action))
-                }
-            }
-        )
     }
 }

@@ -282,9 +282,12 @@ private fun ShopScaffoldShell(
         ?: PrimaryNavItems.first()
 
     val navigateToTab: (String) -> Unit = { route ->
+        if (isContextualRoute) {
+            navController.popBackStack()
+        }
         navController.navigate(route) {
             popUpTo(navController.graph.findStartDestination().id) {
-                saveState = true
+                saveState = !isContextualRoute
             }
             launchSingleTop = true
             restoreState = true
@@ -469,7 +472,6 @@ private fun ShopScaffoldShell(
                                     onPhotoError = viewModel::reportActionError,
                                     onSave = viewModel::saveShopSettings,
                                     onSaveUpdateConfig = viewModel::saveAppUpdateConfig,
-                                    onResetAllData = { viewModel.resetAllShopData() },
                                     onSignOut = onSignOut
                                 )
                             }
