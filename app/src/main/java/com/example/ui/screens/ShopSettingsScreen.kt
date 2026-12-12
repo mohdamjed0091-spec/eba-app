@@ -73,7 +73,9 @@ import androidx.compose.ui.res.painterResource
 import com.example.BuildConfig
 import com.example.R
 import com.example.data.InAppUpdateState
+import com.example.data.InAppUpdater
 import com.example.data.LogoImageCodec
+import com.example.data.RemoteAppUpdate
 import com.example.data.ShopSettings
 import com.example.ui.components.CroppedShopLogo
 import com.example.ui.components.ScreenListPadding
@@ -120,18 +122,18 @@ fun ShopSettingsScreen(
     var logoPanX by remember(settings.logoPanX) { mutableFloatStateOf(settings.logoPanX.toFloat()) }
     var logoPanY by remember(settings.logoPanY) { mutableFloatStateOf(settings.logoPanY.toFloat()) }
     var logoBase64 by remember(settings.logoBase64) { mutableStateOf(settings.logoBase64) }
-    var updateUrlInput by remember(settings.updateDownloadUrl) { mutableStateOf(settings.updateDownloadUrl) }
-    var updateVersionNameInput by remember(settings.latestVersionName) { mutableStateOf(settings.latestVersionName) }
-    var updateVersionCodeInput by remember(settings.latestVersionCode) {
-        mutableStateOf(if (settings.latestVersionCode > 0L) settings.latestVersionCode.toString() else "")
-    }
-    var updateNotesInput by remember(settings.updateNotes) { mutableStateOf(settings.updateNotes) }
-    var updateUrlError by remember { mutableStateOf(false) }
-    var inAppUpdateState by remember(settings.updateFingerprint) {
-        mutableStateOf<InAppUpdateState>(InAppUpdateState.Idle)
-    }
     var isProcessingPhoto by remember { mutableStateOf(false) }
     var hasNewlyLoadedLogo by remember { mutableStateOf(false) }
+    var githubUpdate by remember { mutableStateOf<RemoteAppUpdate?>(null) }
+    var isCheckingUpdate by remember { mutableStateOf(false) }
+    var checkedUpToDate by remember { mutableStateOf(false) }
+    var inAppUpdateState by remember(githubUpdate?.versionName) {
+        mutableStateOf<InAppUpdateState>(InAppUpdateState.Idle)
+    }
+
+    LaunchedEffect(Unit) {
+        githubUpdate = InAppUpdater.fetchLatestGitHubRelease(BuildConfig.VERSION_NAME)
+    }
 
     val handlePickedUri: (android.net.Uri?) -> Unit = { uri ->
         if (uri != null) {
@@ -616,9 +618,10 @@ fun ShopSettingsScreen(
                 }
             }
 
-            // App Updates (All Staff Phones) Card
+            // App Updates Card (Zero-entry automatic check + one-tap update)
             item(key = "app_updates_card") {
-                val isBannerLive = settings.hasValidUpdateLink
+                val remoteUpdate = githubUpdate
+                val hasUpdate = remoteUpdate != null
                 Surface(
                     shape = RoundedCornerShape(16.dp),
                     color = MaterialTheme.colorScheme.surfaceContainerLowest,
@@ -656,20 +659,20 @@ fun ShopSettingsScreen(
 
                             Surface(
                                 shape = CircleShape,
-                                color = if (isBannerLive) {
+                                color = if (hasUpdate) {
                                     MaterialTheme.colorScheme.secondaryContainer
                                 } else {
                                     MaterialTheme.colorScheme.surfaceContainer
                                 }
                             ) {
                                 Text(
-                                    text = if (isBannerLive) {
-                                        stringResource(R.string.settings_update_status_live)
+                                    text = if (remoteUpdate != null) {
+                                        stringResource(R.string.settings_update_status_live, remoteUpdate.versionName)
                                     } else {
                                         stringResource(R.string.settings_update_status_none)
                                     },
                                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
-                                    color = if (isBannerLive) {
+                                    color = if (hasUpdate) {
                                         MaterialTheme.colorScheme.onSecondaryContainer
                                     } else {
                                         MaterialTheme.colorScheme.onSurfaceVariant
@@ -698,81 +701,62 @@ fun ShopSettingsScreen(
                         }
 
                         Text(
-                            text = stringResource(R.string.settings_update_subtitle),
+                            text = if (remoteUpdate != null && remoteUpdate.notes.isNotBlank()) {
+                                remoteUpdate.notes
+                            } else {
+                                stringResource(R.string.settings_update_auto_subtitle)
+                            },
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
 
-                        ShopInputField(
-                            label = stringResource(R.string.settings_update_url_label),
-                            value = updateUrlInput,
-                            onValueChange = {
-                                updateUrlInput = it
-                                updateUrlError = false
-                            },
-                            placeholder = stringResource(R.string.settings_update_url_placeholder),
-                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri),
-                            testTag = "update_download_url_input"
-                        )
-
-                        if (updateUrlError) {
+                        if (checkedUpToDate && remoteUpdate == null) {
                             Text(
-                                text = stringResource(R.string.settings_update_url_error),
+                                text = stringResource(R.string.settings_update_up_to_date),
                                 style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.error
+                                color = MaterialTheme.colorScheme.primary
                             )
                         }
 
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(10.dp)
-                        ) {
-                            ShopInputField(
-                                label = stringResource(R.string.settings_update_version_label),
-                                value = updateVersionNameInput,
-                                onValueChange = { updateVersionNameInput = it.take(40) },
-                                placeholder = stringResource(R.string.settings_update_version_placeholder),
-                                testTag = "update_version_name_input",
-                                modifier = Modifier.weight(1f)
-                            )
-                            ShopInputField(
-                                label = stringResource(R.string.settings_update_build_label),
-                                value = updateVersionCodeInput,
-                                onValueChange = { raw ->
-                                    updateVersionCodeInput = raw.filter { it.isDigit() }.take(6)
-                                },
-                                placeholder = stringResource(R.string.settings_update_build_placeholder),
-                                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                                testTag = "update_version_code_input",
-                                modifier = Modifier.weight(1f)
-                            )
+                        val isDownloadingUpdate = inAppUpdateState is InAppUpdateState.Downloading
+                        val actionLabel = when {
+                            isCheckingUpdate -> stringResource(R.string.settings_update_checking)
+                            inAppUpdateState is InAppUpdateState.Downloading -> {
+                                val pct = (inAppUpdateState as InAppUpdateState.Downloading).progressPercent
+                                if (pct != null) {
+                                    stringResource(R.string.update_banner_downloading_percent, pct)
+                                } else {
+                                    stringResource(R.string.update_banner_downloading)
+                                }
+                            }
+                            inAppUpdateState is InAppUpdateState.ReadyToInstall -> stringResource(R.string.update_banner_btn_install)
+                            remoteUpdate != null -> stringResource(R.string.settings_update_now_btn, remoteUpdate.versionName)
+                            else -> stringResource(R.string.settings_update_check_btn)
                         }
-
-                        ShopInputField(
-                            label = stringResource(R.string.settings_update_notes_label),
-                            value = updateNotesInput,
-                            onValueChange = { updateNotesInput = it.take(240) },
-                            placeholder = stringResource(R.string.settings_update_notes_placeholder),
-                            testTag = "update_notes_input"
-                        )
 
                         Button(
                             onClick = {
-                                val trimmedUrl = updateUrlInput.trim()
-                                if (trimmedUrl.isNotEmpty() && !trimmedUrl.startsWith("https://")) {
-                                    updateUrlError = true
-                                    return@Button
+                                if (remoteUpdate != null) {
+                                    startInAppApkUpdate(
+                                        context = context,
+                                        scope = scope,
+                                        rawUrl = remoteUpdate.downloadUrl,
+                                        currentState = inAppUpdateState,
+                                        onStateChange = { inAppUpdateState = it },
+                                        onError = onPhotoError
+                                    )
+                                } else {
+                                    scope.launch {
+                                        isCheckingUpdate = true
+                                        checkedUpToDate = false
+                                        val latest = InAppUpdater.fetchLatestGitHubRelease(BuildConfig.VERSION_NAME)
+                                        githubUpdate = latest
+                                        checkedUpToDate = latest == null
+                                        isCheckingUpdate = false
+                                    }
                                 }
-                                updateUrlError = false
-                                val parsedBuild = updateVersionCodeInput.trim().toLongOrNull() ?: 0L
-                                onSaveUpdateConfig(
-                                    parsedBuild,
-                                    updateVersionNameInput.trim(),
-                                    trimmedUrl,
-                                    updateNotesInput.trim()
-                                )
                             },
-                            enabled = !isSubmitting,
+                            enabled = !isCheckingUpdate && !isDownloadingUpdate,
                             shape = CircleShape,
                             colors = ButtonDefaults.buttonColors(
                                 containerColor = MaterialTheme.colorScheme.primary,
@@ -781,95 +765,15 @@ fun ShopSettingsScreen(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .height(48.dp)
-                                .testTag("publish_update_banner_button")
+                                .testTag("check_or_install_update_button")
                         ) {
                             Text(
-                                text = stringResource(R.string.settings_update_publish_btn),
+                                text = actionLabel,
                                 style = MaterialTheme.typography.labelLarge,
                                 maxLines = 1,
                                 softWrap = false,
                                 overflow = TextOverflow.Ellipsis
                             )
-                        }
-
-                        if (isBannerLive) {
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.spacedBy(10.dp)
-                            ) {
-                                val isDownloadingUpdate = inAppUpdateState is InAppUpdateState.Downloading
-                                val downloadBtnLabel = when (val state = inAppUpdateState) {
-                                    is InAppUpdateState.Downloading -> {
-                                        val pct = state.progressPercent
-                                        if (pct != null) {
-                                            stringResource(R.string.update_banner_downloading_percent, pct)
-                                        } else {
-                                            stringResource(R.string.update_banner_downloading)
-                                        }
-                                    }
-                                    is InAppUpdateState.ReadyToInstall -> stringResource(R.string.update_banner_btn_install)
-                                    else -> stringResource(R.string.settings_update_open_btn)
-                                }
-                                OutlinedButton(
-                                    onClick = {
-                                        startInAppApkUpdate(
-                                            context = context,
-                                            scope = scope,
-                                            rawUrl = settings.cleanUpdateUrl,
-                                            currentState = inAppUpdateState,
-                                            onStateChange = { inAppUpdateState = it },
-                                            onError = onPhotoError
-                                        )
-                                    },
-                                    enabled = !isDownloadingUpdate,
-                                    shape = CircleShape,
-                                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary),
-                                    modifier = Modifier
-                                        .weight(1f)
-                                        .height(48.dp)
-                                        .testTag("test_update_link_button")
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Outlined.OpenInBrowser,
-                                        contentDescription = null,
-                                        modifier = Modifier.size(16.dp)
-                                    )
-                                    Spacer(modifier = Modifier.width(6.dp))
-                                    Text(
-                                        text = downloadBtnLabel,
-                                        style = MaterialTheme.typography.labelMedium,
-                                        maxLines = 1,
-                                        softWrap = false,
-                                        overflow = TextOverflow.Ellipsis
-                                    )
-                                }
-
-                                OutlinedButton(
-                                    onClick = {
-                                        updateUrlInput = ""
-                                        updateVersionNameInput = ""
-                                        updateVersionCodeInput = ""
-                                        updateNotesInput = ""
-                                        updateUrlError = false
-                                        onSaveUpdateConfig(0L, "", "", "")
-                                    },
-                                    enabled = !isSubmitting,
-                                    shape = CircleShape,
-                                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-                                    modifier = Modifier
-                                        .weight(1f)
-                                        .height(48.dp)
-                                        .testTag("clear_update_banner_button")
-                                ) {
-                                    Text(
-                                        text = stringResource(R.string.settings_update_clear_btn),
-                                        style = MaterialTheme.typography.labelMedium,
-                                        maxLines = 1,
-                                        softWrap = false,
-                                        overflow = TextOverflow.Ellipsis
-                                    )
-                                }
-                            }
                         }
                     }
                 }
