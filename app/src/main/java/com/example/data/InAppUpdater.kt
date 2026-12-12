@@ -13,6 +13,13 @@ import java.net.HttpURLConnection
 import java.net.URL
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import org.json.JSONObject
+
+data class RemoteAppUpdate(
+    val versionName: String,
+    val downloadUrl: String,
+    val notes: String
+)
 
 sealed interface InAppUpdateState {
     data object Idle : InAppUpdateState
@@ -31,6 +38,73 @@ object InAppUpdater {
     private const val MAX_REDIRECTS = 5
     private const val CONNECT_TIMEOUT_MS = 15_000
     private const val READ_TIMEOUT_MS = 30_000
+    private const val GITHUB_LATEST_RELEASE_URL =
+        "https://api.github.com/repos/mohdamjed0091-spec/eba-app/releases/latest"
+
+    /**
+     * Checks GitHub Releases for a newer APK than [installedVersionName].
+     * Returns null if up-to-date, offline, or no APK asset is attached.
+     */
+    suspend fun fetchLatestGitHubRelease(installedVersionName: String): RemoteAppUpdate? =
+        withContext(Dispatchers.IO) {
+            var conn: HttpURLConnection? = null
+            try {
+                conn = (URL(GITHUB_LATEST_RELEASE_URL).openConnection() as HttpURLConnection).apply {
+                    connectTimeout = CONNECT_TIMEOUT_MS
+                    readTimeout = CONNECT_TIMEOUT_MS
+                    requestMethod = "GET"
+                    setRequestProperty("Accept", "application/vnd.github+json")
+                    setRequestProperty("User-Agent", "EBA-Android-Updater")
+                }
+                if (conn.responseCode !in 200..299) return@withContext null
+                val bodyText = conn.inputStream.bufferedReader().use { it.readText() }
+                val json = JSONObject(bodyText)
+                val tagName = json.optString("tag_name", "").trim()
+                val remoteVersion = tagName.removePrefix("v").removePrefix("V").trim()
+                if (remoteVersion.isEmpty() || !isRemoteVersionNewer(remoteVersion, installedVersionName)) {
+                    return@withContext null
+                }
+                val assets = json.optJSONArray("assets") ?: return@withContext null
+                var apkUrl = ""
+                for (i in 0 until assets.length()) {
+                    val asset = assets.optJSONObject(i) ?: continue
+                    val name = asset.optString("name", "")
+                    val url = asset.optString("browser_download_url", "")
+                    if (name.endsWith(".apk", ignoreCase = true) && url.startsWith("https://")) {
+                        apkUrl = url
+                        break
+                    }
+                }
+                if (apkUrl.isEmpty()) return@withContext null
+                val notes = json.optString("body", "").trim().lineSequence().firstOrNull().orEmpty().take(180)
+                RemoteAppUpdate(
+                    versionName = remoteVersion,
+                    downloadUrl = apkUrl,
+                    notes = notes
+                )
+            } catch (_: Exception) {
+                null
+            } finally {
+                conn?.disconnect()
+            }
+        }
+
+    fun isRemoteVersionNewer(remoteVersion: String, installedVersion: String): Boolean {
+        val remoteParts = remoteVersion.removePrefix("v").removePrefix("V")
+            .split(".")
+            .map { it.takeWhile(Char::isDigit).toIntOrNull() ?: 0 }
+        val localParts = installedVersion.removePrefix("v").removePrefix("V")
+            .split(".")
+            .map { it.takeWhile(Char::isDigit).toIntOrNull() ?: 0 }
+        val maxLen = maxOf(remoteParts.size, localParts.size)
+        for (i in 0 until maxLen) {
+            val r = remoteParts.getOrElse(i) { 0 }
+            val l = localParts.getOrElse(i) { 0 }
+            if (r > l) return true
+            if (r < l) return false
+        }
+        return false
+    }
 
     fun getCachedApkFile(context: Context): File {
         val dir = File(context.cacheDir, UPDATES_DIR).apply { mkdirs() }

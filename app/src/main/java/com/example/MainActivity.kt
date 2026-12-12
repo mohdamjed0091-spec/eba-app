@@ -50,7 +50,9 @@ import androidx.navigation.compose.rememberNavController
 import com.example.ai.configureAppCheck
 import com.example.auth.performSignOut
 import com.example.data.InAppUpdateState
+import com.example.data.InAppUpdater
 import com.example.data.LocalShopPrefs
+import com.example.data.RemoteAppUpdate
 import com.example.data.ShopRepository
 import com.example.data.ShopSettings
 import com.example.ui.ShopDashboardData
@@ -256,7 +258,26 @@ private fun ShopScaffoldShell(
 ) {
     val context = LocalContext.current
     val updateScope = rememberCoroutineScope()
-    var inAppUpdateState by remember(data.settings.updateFingerprint) {
+    var githubUpdate by remember { mutableStateOf<RemoteAppUpdate?>(null) }
+    LaunchedEffect(Unit) {
+        githubUpdate = InAppUpdater.fetchLatestGitHubRelease(BuildConfig.VERSION_NAME)
+    }
+    val activeGithubUpdate = githubUpdate
+    val effectiveUpdateSettings = if (activeGithubUpdate != null) {
+        data.settings.copy(
+            latestVersionName = activeGithubUpdate.versionName,
+            updateDownloadUrl = activeGithubUpdate.downloadUrl,
+            updateNotes = activeGithubUpdate.notes.ifEmpty { data.settings.updateNotes }
+        )
+    } else {
+        data.settings
+    }
+    val effectiveUpdateFingerprint = if (activeGithubUpdate != null) {
+        "gh|${activeGithubUpdate.versionName}|${activeGithubUpdate.downloadUrl}"
+    } else {
+        data.settings.updateFingerprint
+    }
+    var inAppUpdateState by remember(effectiveUpdateFingerprint) {
         mutableStateOf<InAppUpdateState>(InAppUpdateState.Idle)
     }
     val navController = rememberNavController()
@@ -270,10 +291,10 @@ private fun ShopScaffoldShell(
     val aiChatError by viewModel.aiChatError.collectAsStateWithLifecycle()
     var showSalesmanPicker by remember { mutableStateOf(false) }
 
-    val showUpdateBanner = data.settings.hasAvailableUpdate(
+    val showUpdateBanner = (activeGithubUpdate != null || data.settings.hasAvailableUpdate(
         installedVersionCode = BuildConfig.VERSION_CODE,
         installedVersionName = BuildConfig.VERSION_NAME
-    ) && dismissedUpdateKey != data.settings.updateFingerprint
+    )) && dismissedUpdateKey != effectiveUpdateFingerprint
 
     val isContextualRoute = currentRoute == ShopRoutes.SETTINGS ||
         currentRoute == ShopRoutes.HISTORY ||
@@ -339,20 +360,20 @@ private fun ShopScaffoldShell(
                             )
                             AppUpdateBanner(
                                 visible = showUpdateBanner,
-                                settings = data.settings,
+                                settings = effectiveUpdateSettings,
                                 updateState = inAppUpdateState,
                                 onUpdateClick = {
                                     startInAppApkUpdate(
                                         context = context,
                                         scope = updateScope,
-                                        rawUrl = data.settings.cleanUpdateUrl,
+                                        rawUrl = effectiveUpdateSettings.cleanUpdateUrl,
                                         currentState = inAppUpdateState,
                                         onStateChange = { inAppUpdateState = it },
                                         onError = viewModel::reportActionError
                                     )
                                 },
                                 onDismissClick = {
-                                    viewModel.dismissUpdateBanner(data.settings.updateFingerprint)
+                                    viewModel.dismissUpdateBanner(effectiveUpdateFingerprint)
                                 }
                             )
                         }
